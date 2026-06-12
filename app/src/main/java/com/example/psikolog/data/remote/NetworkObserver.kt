@@ -1,4 +1,4 @@
-package com.example.test.network
+package com.example.psikolog.data.remote
 
 import android.content.Context
 import android.net.ConnectivityManager
@@ -18,29 +18,32 @@ class NetworkObserver(context: Context) {
     val isConnected: Flow<Boolean> = callbackFlow {
         val callback = object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
+                super.onAvailable(network)
                 launch { send(true) }
             }
 
             override fun onLost(network: Network) {
+                super.onLost(network)
                 launch { send(false) }
             }
-            
+
             override fun onUnavailable() {
+                super.onUnavailable()
                 launch { send(false) }
             }
         }
 
-        val request = NetworkRequest.Builder()
+        val networkRequest = NetworkRequest.Builder()
             .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
             .build()
 
-        connectivityManager.registerNetworkCallback(request, callback)
+        connectivityManager.registerNetworkCallback(networkRequest, callback)
 
-        // Set initial state
+        // Initial check
         val activeNetwork = connectivityManager.activeNetwork
         val capabilities = connectivityManager.getNetworkCapabilities(activeNetwork)
-        val initialIsConnected = capabilities?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
-        launch { send(initialIsConnected) }
+        val hasInternet = capabilities?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
+        launch { send(hasInternet) }
 
         awaitClose {
             connectivityManager.unregisterNetworkCallback(callback)

@@ -1,7 +1,7 @@
-package com.example.test.network
-import com.example.test.Model.Psikolog
+package com.example.psikolog.data.remote
+
+import com.example.psikolog.model.Psikolog
 import retrofit2.http.GET
-import retrofit2.http.Header
 import retrofit2.http.Query
 
 interface ApiService {

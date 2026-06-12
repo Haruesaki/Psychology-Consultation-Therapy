@@ -1,4 +1,4 @@
-package com.example.test
+package com.example.psikolog
 
 import org.junit.Test
 
